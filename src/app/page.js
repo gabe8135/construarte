@@ -1,7 +1,9 @@
 import Image from "next/image";
+import FloatingActions from "./FloatingActions";
 import ScrollAnimations from "./ScrollAnimations";
+import SiteHeader from "./SiteHeader";
 
-const whatsappNumber = "5500000000000";
+const whatsappNumber = "5513996129950";
 const whatsappMessage =
   "Ola! Quero solicitar um orcamento com a Construarte.";
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -10,60 +12,65 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
 const services = [
   {
-    code: "01",
-    label: "Projeto e alicerce",
-    title: "Base forte",
-    text: "Solo, fundacao e estrutura com ordem desde o primeiro dia.",
+    label: "Construcoes e reformas",
+    title: "Do jeito certo",
+    text: "Execucao convencional ou com sistemas alternativos, conforme o projeto.",
   },
   {
-    code: "02",
-    label: "Hidraulica e eletrica",
-    title: "Instalacao segura",
-    text: "Sistemas bem passados, previsiveis e prontos para acabamento.",
+    label: "Materiais diferenciais",
+    title: "Cliente bem orientado",
+    text: "Ecoblocos, EPS, Blocock e madeira plastica entram por escolha, prazo e orcamento.",
   },
   {
-    code: "03",
-    label: "Acabamento completo",
-    title: "Pronto para viver",
-    text: "Piso, pintura, revestimento e arremates com olhar fino.",
+    label: "Instalacoes e acabamento",
+    title: "Tudo bem passado",
+    text: "Hidraulica, eletrica, revestimentos e arremates na ordem certa.",
   },
   {
-    code: "04",
-    label: "Carpintaria e decks",
-    title: "Madeira com presenca",
-    text: "Decks e carpintaria para criar areas externas marcantes.",
+    label: "Decks sustentaveis",
+    title: "Madeira plastica",
+    text: "Decks com perfil plastico ou madeira plastica reciclada, com visual de madeira.",
   },
 ];
 
 const projects = [
   {
     title: "Casa completa",
-    category: "Obra completa",
-    image:
+    category: "Construcao completa",
+    images: [
       "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-    text: "Da fundacao ao acabamento, com etapas claras.",
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=80",
+    ],
+    text: "Alvenaria, estrutura, instalacoes e acabamento com planejamento.",
   },
   {
-    title: "Deck gourmet",
-    category: "Decks e carpintaria",
-    image:
+    title: "Deck sustentavel",
+    category: "Madeira plastica",
+    images: [
       "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-    text: "Area externa mais bonita, resistente e funcional.",
+      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    ],
+    text: "Area externa com visual de madeira e material reciclado.",
   },
   {
     title: "Reforma interna",
     category: "Reforma e acabamento",
-    image:
+    images: [
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
+    ],
     text: "Instalacoes novas, acabamento melhor e obra organizada.",
   },
 ];
 
 const faqs = [
   {
-    question: "Voces fazem obra completa ou apenas partes do servico?",
+    question: "Voces fazem construcoes e reformas?",
     answer:
-      "Fazemos obra completa e etapas pontuais, como eletrica, hidraulica, acabamento, carpintaria e decks.",
+      "Sim. Trabalhamos com sistemas convencionais e tambem com alternativas como ecoblocos, EPS, Blocock e decks em madeira plastica.",
   },
   {
     question: "Como funciona o orcamento?",
@@ -76,9 +83,14 @@ const faqs = [
       "Sim. Atendemos reparos, reformas e melhorias com o mesmo cuidado tecnico.",
   },
   {
-    question: "Os servicos de deck incluem madeira e instalacao?",
+    question: "Voces trabalham com madeira plastica?",
     answer:
-      "Sim. Orientamos a madeira ideal e executamos a instalacao completa.",
+      "Sim. Executamos decks com perfil plastico ou madeira plastica, uma alternativa reciclada com visual de madeira.",
+  },
+  {
+    question: "A obra fica mais sustentavel?",
+    answer:
+      "Pode ficar mais racional. A Construarte orienta as opcoes e o cliente decide conforme prazo, investimento e viabilidade.",
   },
 ];
 
@@ -86,49 +98,26 @@ export default function Home() {
   return (
     <main>
       <ScrollAnimations />
-      <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="Construarte">
-          <Image
-            src="/construarte-wordmark.svg"
-            alt="CONSTRUARTE"
-            width={208}
-            height={38}
-            priority
-          />
-        </a>
-        <div className="menu">
-          <input
-            className="menu-toggle"
-            id="site-menu"
-            type="checkbox"
-            aria-label="Abrir menu de navegacao"
-          />
-          <label className="menu-button" htmlFor="site-menu">
-            <span />
-            <span />
-            <span />
-          </label>
-          <nav aria-label="Navegacao principal">
-            <a href="#servicos">Servicos</a>
-            <a href="#metodo">Metodo</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contato">Contato</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader whatsappUrl={whatsappUrl} />
+      <FloatingActions whatsappUrl={whatsappUrl} />
 
       <section id="inicio" className="hero">
-        <div className="hero-bg" aria-hidden="true" />
+        <div className="hero-slideshow" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="hero-overlay" aria-hidden="true" />
         <div className="hero-blueprint" aria-hidden="true" />
         <div className="hero-shell">
           <div className="hero-content">
-            <p className="eyebrow">Construarte / Obra sob controle</p>
-            <h1>Construir bem muda tudo.</h1>
+            <p className="eyebrow">Construarte / Construcoes e reformas</p>
+            <h1>Obra sem dor de cabeça.</h1>
             <p className="hero-copy">
-              Estrutura, instalacoes, acabamento, carpintaria e decks com
-              execucao clara do primeiro risco a entrega.
+              Construcoes e reformas com orientacao tecnica, prazo e orcamento
+              claros. Do convencional aos sistemas como ecoblocos, EPS, Blocock
+              e madeira plastica.
             </p>
             <div className="hero-actions">
               <a
@@ -149,24 +138,24 @@ export default function Home() {
 
       <section className="intro">
         <div>
-          <p className="eyebrow">Nao e so executar</p>
-          <h2>Uma obra precisa de pulso.</h2>
+          <p className="eyebrow">Nao e execucao comum</p>
+          <h2>Construcoes e reformas pedem criterio.</h2>
         </div>
         <p>
-          A Construarte organiza a sequencia, protege o acabamento e deixa cada
-          decisao mais facil para o cliente.
+          A Construarte executa obras novas e reformas com tecnica, acabamento
+          e abertura para materiais mais eficientes conforme prazo, orcamento,
+          viabilidade e escolha do cliente.
         </p>
       </section>
 
       <section id="servicos" className="section section-warm">
         <div className="section-heading">
           <p className="eyebrow">Servicos</p>
-          <h2>Tudo que sua obra precisa.</h2>
+          <h2>Construcao e reforma com criterio.</h2>
         </div>
         <div className="service-grid">
           {services.map((service) => (
             <article className="service-card" key={service.label}>
-              <span>{service.code}</span>
               <p>{service.label}</p>
               <h3>{service.title}</h3>
               <small>{service.text}</small>
@@ -178,23 +167,23 @@ export default function Home() {
       <section className="quality-ledger" aria-label="Compromissos Construarte">
         <div>
           <p className="eyebrow">Padrao de entrega</p>
-          <h2>O que a Construarte protege na sua obra.</h2>
+          <h2>O que a Construarte protege em cada etapa.</h2>
         </div>
         <div className="ledger-list">
           <article>
             <span>01</span>
-            <strong>Clareza de escopo</strong>
-            <p>Voce entende o que sera feito, em qual ordem e com qual objetivo.</p>
+            <strong>Material bem aplicado</strong>
+            <p>Convencional ou alternativo, cada sistema precisa da execucao certa.</p>
           </article>
           <article>
             <span>02</span>
             <strong>Sequencia tecnica</strong>
-            <p>Cada etapa prepara a proxima, reduzindo retrabalho e desperdicio.</p>
+            <p>Cada etapa prepara a proxima, reduzindo retrabalho, sobras e perdas.</p>
           </article>
           <article>
             <span>03</span>
             <strong>Acabamento preservado</strong>
-            <p>Instalacoes, madeira e revestimentos entram no momento certo.</p>
+            <p>Instalacoes, vedacoes e revestimentos entram no momento certo.</p>
           </article>
         </div>
       </section>
@@ -202,23 +191,23 @@ export default function Home() {
       <section id="metodo" className="process">
         <div className="process-panel">
           <p className="eyebrow">Metodo Construarte</p>
-          <h2>Da primeira conversa a entrega, sem perder o fio.</h2>
+          <h2>Metodo para obra limpa e bem acabada.</h2>
           <div className="steps">
             <div>
               <strong>01</strong>
-              <p>Entendemos sua ideia e o local.</p>
+              <p>Entendemos o projeto, o local e as opcoes de sistema.</p>
             </div>
             <div>
               <strong>02</strong>
-              <p>Montamos escopo e etapas.</p>
+              <p>Definimos materiais, etapas e ordem de execucao.</p>
             </div>
             <div>
               <strong>03</strong>
-              <p>Executamos com acompanhamento.</p>
+              <p>Executamos com acompanhamento tecnico.</p>
             </div>
             <div>
               <strong>04</strong>
-              <p>Revisamos e entregamos pronto.</p>
+              <p>Revisamos acabamento, detalhes e entrega.</p>
             </div>
           </div>
         </div>
@@ -228,23 +217,29 @@ export default function Home() {
         <div className="section-heading project-heading">
           <div>
             <p className="eyebrow">Projetos executados</p>
-            <h2>Obras com leitura clara.</h2>
+            <h2>Projetos com solucao e criterio.</h2>
           </div>
           <p>
-            Estrutura aparente, instalacoes discretas e acabamento pensado para
-            o uso real do espaco.
+            Alvenaria convencional, ecoblocos, EPS, madeira plastica e
+            acabamentos entram conforme prazo, investimento, viabilidade e
+            decisao do cliente.
           </p>
         </div>
         <div className="project-grid">
-          {projects.map((project) => (
+          {projects.map((project, projectIndex) => (
             <article className="project-card" key={project.title}>
-              <div className="project-image">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(min-width: 900px) 33vw, (min-width: 620px) 50vw, 100vw"
-                />
+              <div className="project-image" aria-label={project.title}>
+                {project.images.map((image, index) => (
+                  <span
+                    className="project-photo"
+                    aria-hidden="true"
+                    style={{
+                      "--slide-image": `url("${image}")`,
+                      "--slide-delay": `${index * 5 - projectIndex * 1.65}s`,
+                    }}
+                    key={image}
+                  />
+                ))}
               </div>
               <div>
                 <p>{project.category}</p>
@@ -253,6 +248,34 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="sobre" className="about-section">
+        <div className="about-copy">
+          <p className="eyebrow">Sobre a Construarte</p>
+          <h2>Execucao convencional com abertura para inovar.</h2>
+          <p>
+            A Construarte une execução organizada, orientação clara e boas
+            escolhas para cada construção ou reforma.
+          </p>
+        </div>
+        <div className="about-list">
+          <article>
+            <span>01</span>
+            <strong>Construcao e reforma</strong>
+            <p>Base, estrutura, instalacoes, revestimentos e acabamento.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <strong>Materiais diferenciais</strong>
+            <p>Alternativas mais leves, recicladas ou de menor desperdicio.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <strong>Escolha orientada</strong>
+            <p>Decisao alinhada a prazo, orcamento, viabilidade e cliente.</p>
+          </article>
         </div>
       </section>
 
@@ -274,10 +297,11 @@ export default function Home() {
       <section id="contato" className="contact">
         <div className="contact-copy">
           <p className="eyebrow">Contato</p>
-          <h2>Vamos falar da sua obra?</h2>
+          <h2>Vamos pensar a melhor solucao?</h2>
           <p>
-            Mande o tipo de servico, local e prazo. A Construarte retorna com
-            orientacao clara.
+            Conte se e construcao, reforma ou etapa pontual. A Construarte
+            retorna com uma orientacao direta sobre materiais, etapas e caminho
+            de execucao.
           </p>
           <a
             className="btn btn-primary"
@@ -314,7 +338,8 @@ export default function Home() {
               <option>Obra completa</option>
               <option>Reforma</option>
               <option>Hidraulica e eletrica</option>
-              <option>Carpintaria e deck</option>
+              <option>Ecoblocos, EPS ou Blocock</option>
+              <option>Decks de madeira plastica</option>
             </select>
           </label>
           <label>
@@ -333,7 +358,7 @@ export default function Home() {
 
       <section className="closing-cta" aria-label="Chamada final">
         <p className="eyebrow">Proximo passo</p>
-        <h2>Se a obra precisa sair do papel, comece com uma conversa clara.</h2>
+        <h2>Se sua construcao ou reforma pede uma solucao melhor, comece certo.</h2>
         <a
           className="btn btn-primary"
           href={whatsappUrl}
@@ -356,21 +381,22 @@ export default function Home() {
               />
             </a>
             <p>
-              Obras completas, reformas, instalacoes, acabamento, carpintaria e
-              decks com execucao organizada.
+              Construcoes, reformas, sistemas convencionais, ecoblocos, EPS,
+              madeira plastica e acabamento com execucao organizada.
             </p>
           </div>
           <nav className="footer-nav" aria-label="Navegacao do rodape">
             <a href="#servicos">Servicos</a>
             <a href="#metodo">Metodo</a>
             <a href="#projetos">Projetos</a>
+            <a href="#sobre">Sobre</a>
             <a href="#faq">FAQ</a>
             <a href="#contato">Contato</a>
           </nav>
           <div className="footer-contact">
             <span>Atendimento</span>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              WhatsApp
+              +55 13 99612-9950
             </a>
             <a href="mailto:contato@construarte.com.br">
               contato@construarte.com.br
@@ -379,7 +405,7 @@ export default function Home() {
         </div>
         <div className="footer-bottom">
           <span>Construarte © 2026</span>
-          <span>Obra bem planejada. Entrega bem feita.</span>
+          <span>Construcao bem planejada. Reforma bem executada.</span>
         </div>
       </footer>
     </main>

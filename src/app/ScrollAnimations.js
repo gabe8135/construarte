@@ -10,6 +10,8 @@ const animatedSelectors = [
   ".ledger-list article",
   ".process-panel",
   ".project-card",
+  ".about-copy",
+  ".about-list article",
   ".faq-list details",
   ".contact-copy",
   ".contact-form",

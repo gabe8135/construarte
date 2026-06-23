@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Construarte | Obras com acabamento premium",
+  title: "Construarte | Construcoes, reformas e acabamento premium",
   description:
-    "Construarte: hidraulica, eletrica, carpintaria, decks e obras completas do projeto ao acabamento.",
+    "Construarte: construcoes, reformas, sistemas convencionais, ecoblocos, EPS, decks de madeira plastica e acabamento.",
 };
 
 export default function RootLayout({ children }) {
